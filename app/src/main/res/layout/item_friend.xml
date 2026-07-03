@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal"
+    android:gravity="center_vertical"
+    android:background="@drawable/item_bg"
+    android:padding="12dp"
+    android:layout_marginBottom="6dp">
+
+    <TextView
+        android:id="@+id/friendEmoji"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:background="@drawable/circle_bg"
+        android:gravity="center"
+        android:textSize="18sp" />
+
+    <View
+        android:id="@+id/friendDot"
+        android:layout_width="10dp"
+        android:layout_height="10dp"
+        android:layout_marginStart="-10dp"
+        android:layout_marginBottom="-10dp"
+        android:background="@drawable/dot_green" />
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:orientation="vertical"
+        android:layout_marginStart="12dp">
+
+        <TextView
+            android:id="@+id/friendName"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:textColor="#1A1D26" />
+
+        <TextView
+            android:id="@+id/friendStatus"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textSize="12sp"
+            android:textColor="#9CA0B0" />
+    </LinearLayout>
+
+    <Button
+        android:id="@+id/btnFriendAction"
+        android:layout_width="70dp"
+        android:layout_height="32dp"
+        android:background="@drawable/btn_small"
+        android:text="Invite"
+        android:textSize="11sp"
+        android:textColor="#E8912D" />
+</LinearLayout>
