@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>PGX Arena</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap');
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--sf:#E8912D;--sfl:#F2A855;--sfd:#C5751A;--sfbg:rgba(232,145,45,.08);--sfbd:rgba(232,145,45,.18);--wh:#FFF;--ow:#F8F9FB;--bg:#FAFBFC;--cd:#FFF;--cdh:#FFF9F2;--sf2:#F3F4F6;--tp:#1A1D26;--ts:#5F6577;--tm:#9CA0B0;--bd:rgba(0,0,0,.06);--bs:rgba(0,0,0,.1);--gn:#22C55E;--rd:#EF4444;--bl:#3B82F6}
+body{font-family:'DM Sans',sans-serif;background:#EDEEF2;color:var(--tp);overflow:hidden;height:100vh;width:100vw}
+.app{width:100%;max-width:420px;height:100vh;margin:0 auto;position:relative;overflow:hidden;background:var(--bg)}
+.sc{position:absolute;inset:0;display:flex;flex-direction:column;background:var(--bg);z-index:1;transition:transform .35s cubic-bezier(.4,0,.2,1),opacity .25s}
+.sc.h{transform:translateX(100%);opacity:0;pointer-events:none}
+.sb{height:48px;display:flex;align-items:center;justify-content:space-between;padding:0 20px;font-size:13px;font-weight:600;color:var(--tp);background:var(--wh);flex-shrink:0}
+.sb .tm{font-weight:700}.si{display:flex;gap:6px;align-items:center}.si svg{width:16px;height:16px;fill:var(--tp)}
+.hd{padding:8px 20px 14px;display:flex;align-items:center;justify-content:space-between;background:var(--wh);border-bottom:1px solid var(--bd);flex-shrink:0}
+.ht{font-family:'Plus Jakarta Sans',sans-serif;font-size:22px;font-weight:800;color:var(--tp);letter-spacing:-.3px}
+.ha{display:flex;gap:10px}
+.hb{width:40px;height:40px;border-radius:12px;background:var(--ow);border:1px solid var(--bd);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .2s;position:relative}
+.hb:hover{background:var(--sfbg);border-color:var(--sfbd)}.hb svg{width:20px;height:20px;fill:var(--ts)}
+.bdg{position:absolute;top:-4px;right:-4px;width:18px;height:18px;border-radius:50%;background:var(--sf);font-size:10px;font-weight:700;color:#fff;display:flex;align-items:center;justify-content:center;border:2px solid var(--wh)}
+.ct{flex:1;overflow-y:auto;overflow-x:hidden;padding-bottom:90px;scrollbar-width:none}.ct::-webkit-scrollbar{display:none}
+.in{padding:16px 20px}
+.bnr{width:100%;height:190px;border-radius:20px;overflow:hidden;position:relative;margin-bottom:24px;cursor:pointer;background:linear-gradient(135deg,#FFF5EB,#FEE8D0,#FDE2C0);border:1px solid var(--sfbd);transition:transform .2s}
+.bnr:active{transform:scale(.98)}
+.bnb{position:absolute;top:16px;left:16px;padding:5px 14px;border-radius:20px;background:var(--sf);color:#fff;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1.2px}
+.bnr h2{position:absolute;bottom:52px;left:20px;font-family:'Plus Jakarta Sans',sans-serif;font-size:24px;font-weight:800;color:var(--tp)}
+.bnr p{position:absolute;bottom:20px;left:20px;font-size:13px;color:var(--ts);font-weight:500}
+.bna{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:80px;opacity:.9}
+.sh{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.sh h3{font-family:'Plus Jakarta Sans',sans-serif;font-size:17px;font-weight:700;color:var(--tp)}
+.sh .mr{font-size:13px;color:var(--sf);font-weight:600;cursor:pointer}
+.mds{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:28px}
+.mc{background:var(--cd);border:1px solid var(--bd);border-radius:16px;padding:18px 8px;text-align:center;cursor:pointer;transition:all .25s}
+.mc:hover{border-color:var(--sfbd);background:var(--cdh)}
+.mci{width:52px;height:52px;border-radius:14px;margin:0 auto 10px;display:flex;align-items:center;justify-content:center;font-size:24px}
+.mc .lb{font-size:13px;font-weight:600;color:var(--tp);display:block}
+.mc .sb2{font-size:11px;color:var(--tm);margin-top:3px;display:block}
+.csl{display:flex;gap:12px;overflow-x:auto;padding-bottom:8px;margin-bottom:28px;scrollbar-width:none}.csl::-webkit-scrollbar{display:none}
+.ccr{min-width:120px;background:var(--cd);border:1px solid var(--bd);border-radius:18px;overflow:hidden;cursor:pointer;transition:all .25s;flex-shrink:0}
+.ccr:hover{border-color:var(--sfbd);transform:translateY(-2px)}
+.cim{width:100%;height:110px;display:flex;align-items:center;justify-content:center;font-size:44px}
+.cbo{padding:12px}.cbo h4{font-size:13px;font-weight:700;color:var(--tp);margin-bottom:2px}
+.cbo .rl{font-size:10px;color:var(--sf);font-weight:700;text-transform:uppercase;letter-spacing:.8px}
+.cbo .wr{font-size:11px;color:var(--gn);font-weight:600;margin-top:4px}
+.mtc{background:var(--cd);border:1px solid var(--bd);border-radius:16px;padding:16px;margin-bottom:10px;cursor:pointer;transition:all .25s}
+.mtc:hover{border-color:var(--sfbd);background:var(--cdh)}
+.mtt{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.mtl{display:flex;align-items:center;gap:10px}
+.mti{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:16px}
+.mtm h4{font-size:14px;font-weight:600}.mtm span{font-size:11px;color:var(--tm)}
+.rb{padding:5px 14px;border-radius:20px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.5px}
+.rb.w{background:#ECFDF5;color:var(--gn)}.rb.l{background:#FEF2F2;color:var(--rd)}
+.mss{display:flex;justify-content:space-around;padding-top:12px;border-top:1px solid var(--bd)}
+.ms2{text-align:center}.ms2 .v{font-family:'Plus Jakarta Sans',sans-serif;font-size:16px;font-weight:700}
+.ms2 .l2{font-size:10px;color:var(--tm);text-transform:uppercase;letter-spacing:.3px}
+.bbr{position:absolute;bottom:0;left:0;right:0;height:80px;background:var(--wh);border-top:1px solid var(--bd);display:flex;align-items:flex-start;justify-content:space-around;padding:10px 8px 0;z-index:50}
+.bi{display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;padding:8px 14px;border-radius:14px;transition:all .2s;position:relative}
+.bi svg{width:24px;height:24px;fill:var(--tm);transition:all .2s}
+.bi span{font-size:10px;color:var(--tm);font-weight:600;transition:all .2s}
+.bi.on svg{fill:var(--sf)}.bi.on span{color:var(--sf)}
+.bi.on::after{content:'';position:absolute;top:-10px;left:50%;transform:translateX(-50%);width:20px;height:3px;border-radius:3px;background:var(--sf)}
+.pfb{width:58px;height:58px;border-radius:50%;background:linear-gradient(135deg,var(--sf),var(--sfd));border:none;display:flex;align-items:center;justify-content:center;cursor:pointer;margin-top:-24px;box-shadow:0 4px 20px rgba(232,145,45,.35);transition:all .25s}
+.pfb:hover{transform:scale(1.08);box-shadow:0 6px 28px rgba(232,145,45,.45)}
+.pfb svg{width:26px;height:26px;fill:#fff}
+.frd{display:flex;align-items:center;gap:12px;padding:12px;background:var(--cd);border:1px solid var(--bd);border-radius:14px;margin-bottom:10px;cursor:pointer;transition:all .25s}
+.frd:hover{border-color:var(--sfbd);background:var(--cdh)}
+.fav{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;position:relative;flex-shrink:0}
+.fdt{position:absolute;bottom:-2px;right:-2px;width:12px;height:12px;border-radius:50%;border:2px solid var(--cd)}
+.fdt.on{background:var(--gn)}.fdt.aw{background:#F59E0B}
+.fin{flex:1}.fin h4{font-size:14px;font-weight:600}.fin span{font-size:11px;color:var(--tm)}
+.fbt{padding:7px 16px;border-radius:20px;background:var(--sfbg);border:1px solid var(--sfbd);color:var(--sf);font-size:11px;font-weight:700;cursor:pointer;transition:all .2s}
+.fbt:hover{background:var(--sf);color:#fff}
+.lbi{display:flex;align-items:center;gap:12px;padding:14px;background:var(--cd);border:1px solid var(--bd);border-radius:14px;margin-bottom:10px;cursor:pointer;transition:all .25s}
+.lbi.top{border-color:var(--sfbd);background:var(--cdh)}
+.lbr{width:32px;text-align:center;font-family:'Plus Jakarta Sans',sans-serif;font-size:16px;font-weight:800;color:var(--tm)}
+.lbi.top .lbr{color:var(--sf)}
+.lba{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px}
+.lbn{flex:1}.lbn h4{font-size:14px;font-weight:600}.lbn span{font-size:11px;color:var(--tm)}
+.lblp{font-family:'Plus Jakarta Sans',sans-serif;font-size:15px;font-weight:800;color:var(--sf)}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.4);backdrop-filter:blur(8px);z-index:200;display:flex;align-items:flex-end;justify-content:center;opacity:0;pointer-events:none;transition:opacity .3s}
+.modal.show{opacity:1;pointer-events:all}
+.msh{width:100%;max-width:420px;background:var(--wh);border-radius:24px 24px 0 0;padding:20px 24px 32px;transform:translateY(100%);transition:transform .4s cubic-bezier(.4,0,.2,1);max-height:75vh}
+.modal.show .msh{transform:translateY(0)}
+.mph{width:40px;height:4px;border-radius:4px;background:var(--bs);margin:0 auto 20px}
+.mti2{font-family:'Plus Jakarta Sans',sans-serif;font-size:18px;font-weight:800;text-align:center;margin-bottom:24px}
+.qtm{text-align:center;padding:20px 0}.qtm .nmb{font-family:'Plus Jakarta Sans',sans-serif;font-size:52px;font-weight:800;color:var(--sf);display:block;margin-bottom:6px}
+.qtm .lbl2{font-size:14px;color:var(--ts);margin-bottom:24px}
+.qdt{display:flex;justify-content:center;gap:8px;margin-bottom:16px}
+.qd2{width:10px;height:10px;border-radius:50%;background:var(--bs);animation:qpl 1.4s ease-in-out infinite}
+.qd2:nth-child(2){animation-delay:.15s}.qd2:nth-child(3){animation-delay:.3s}.qd2:nth-child(4){animation-delay:.45s}.qd2:nth-child(5){animation-delay:.6s}
+@keyframes qpl{0%,100%{background:var(--bs);transform:scale(1)}50%{background:var(--sf);transform:scale(1.25)}}
+.qes{font-size:12px;color:var(--tm);margin-bottom:24px}
+.cq{width:100%;padding:15px;border-radius:14px;background:var(--ow);border:1px solid var(--bd);color:var(--rd);font-size:14px;font-weight:700;cursor:pointer;transition:all .2s}
+.cq:hover{background:#FEF2F2;border-color:rgba(239,68,68,.2)}
+.tst{position:fixed;top:60px;left:50%;transform:translateX(-50%) translateY(-16px);background:var(--wh);border:1px solid var(--bd);box-shadow:0 8px 32px rgba(0,0,0,.08);border-radius:14px;padding:12px 22px;font-size:13px;font-weight:600;z-index:300;opacity:0;pointer-events:none;transition:all .35s cubic-bezier(.4,0,.2,1);max-width:340px;text-align:center}
+.tst.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.spg{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:28px}
+.spc{background:var(--cd);border:1px solid var(--bd);border-radius:18px;overflow:hidden;cursor:pointer;transition:all .25s}
+.spc:hover{border-color:var(--sfbd);transform:translateY(-2px)}
+.spi{height:120px;display:flex;align-items:center;justify-content:center;font-size:44px;position:relative}
+.spt{position:absolute;top:10px;right:10px;padding:4px 10px;border-radius:8px;background:var(--rd);color:#fff;font-size:10px;font-weight:700}
+.spb{padding:14px}.spb h4{font-size:13px;font-weight:700;margin-bottom:4px}
+.spp{display:flex;align-items:center;gap:4px}.spp .sy{font-size:12px;color:var(--sf);font-weight:600}.spp .am{font-family:'Plus Jakarta Sans',sans-serif;font-size:15px;font-weight:800;color:var(--sf)}
+.tabs{display:flex;gap:4px;padding:4px;background:var(--sf2);border-radius:12px;margin-bottom:18px}
+.tab{flex:1;padding:10px;border-radius:10px;text-align:center;font-size:12px;font-weight:600;cursor:pointer;transition:all .2s;color:var(--tm)}
+.tab.on{background:var(--wh);color:var(--sf);box-shadow:0 1px 3px rgba(0,0,0,.04)}
+.pft{text-align:center;padding:28px 16px 24px}
+.pav{width:96px;height:96px;border-radius:26px;margin:0 auto 16px;background:linear-gradient(135deg,#FFF5EB,#FDE2C0);display:flex;align-items:center;justify-content:center;font-size:44px;border:3px solid var(--sfbd);box-shadow:0 0 0 8px rgba(232,145,45,.06)}
+.pnm{font-family:'Plus Jakarta Sans',sans-serif;font-size:22px;font-weight:800;margin-bottom:4px}
+.ptg{font-size:13px;color:var(--tm);margin-bottom:18px}
+.pss{display:flex;justify-content:center;gap:32px}
+.pss .vl{font-family:'Plus Jakarta Sans',sans-serif;font-size:20px;font-weight:800;color:var(--sf)}
+.pss .lb3{font-size:10px;color:var(--tm);text-transform:uppercase;letter-spacing:.5px}
+.sgd{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:28px}
+.stb{background:var(--cd);border:1px solid var(--bd);border-radius:16px;padding:18px;position:relative;overflow:hidden}
+.stb .ic{font-size:20px;margin-bottom:10px;display:block}
+.stb .nm{font-family:'Plus Jakarta Sans',sans-serif;font-size:26px;font-weight:800;color:var(--tp);display:block;margin-bottom:2px}
+.stb .lb2{font-size:11px;color:var(--tm);text-transform:uppercase;letter-spacing:.5px;font-weight:500}
+.rkc{background:var(--cd);border:1px solid var(--bd);border-radius:22px;padding:28px 20px;margin-bottom:28px;text-align:center;position:relative;overflow:hidden}
+.rkc::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(232,145,45,.06),transparent 60%);pointer-events:none}
+.rkb{width:110px;height:110px;margin:0 auto 18px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:56px;position:relative;z-index:1;background:linear-gradient(135deg,#FFF5EB,#FDE2C0);border:3px solid var(--sfbd);box-shadow:0 0 0 8px rgba(232,145,45,.06)}
+.rkn{font-family:'Plus Jakarta Sans',sans-serif;font-size:22px;font-weight:800;color:var(--sf);position:relative;z-index:1}
+.rks{font-size:13px;color:var(--ts);margin-bottom:18px;position:relative;z-index:1}
+.pbr{width:100%;height:8px;background:var(--sf2);border-radius:10px;overflow:hidden;margin-bottom:8px;position:relative;z-index:1}
+.pfl{height:100%;border-radius:10px;background:linear-gradient(90deg,var(--sfd),var(--sf),var(--sfl));transition:width 1s ease}
+.lpt{font-size:12px;color:var(--tm);position:relative;z-index:1}.lpt strong{color:var(--sf)}
+.isg{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:28px}
+.isl{aspect-ratio:1;background:var(--cd);border:1px solid var(--bd);border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:32px;cursor:pointer;transition:all .25s;position:relative}
+.isl:hover{border-color:var(--sfbd);transform:scale(1.04)}
+.isb{position:absolute;bottom:6px;left:8px;right:8px;height:3px;border-radius:3px}
+.isb.cm{background:var(--tm)}.isb.ra{background:var(--bl)}.isb.ep{background:#8B5CF6}.isb.lg{background:linear-gradient(90deg,var(--sf),var(--sfl))}
+.seti{display:flex;align-items:center;gap:14px;padding:14px 16px;background:var(--cd);border:1px solid var(--bd);border-radius:14px;margin-bottom:10px;cursor:pointer;transition:all .25s}
+.seti:hover{border-color:var(--sfbd);background:var(--cdh)}
+.setc{width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:18px;background:var(--sfbg)}
+.setx{flex:1}.setx h4{font-size:14px;font-weight:600}.setx span{font-size:11px;color:var(--tm)}
+.seta{width:20px;height:20px;fill:var(--tm)}
+.mis{display:flex;align-items:center;gap:12px;padding:14px;background:var(--cd);border:1px solid var(--bd);border-radius:14px;margin-bottom:10px}
+.mii{width:42px;height:42px;border-radius:12px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:18px;background:var(--sfbg)}
+.mib{flex:1}.mib h4{font-size:13px;font-weight:600;margin-bottom:3px}.mib span{font-size:11px;color:var(--tm)}
+.mibr{width:100%;height:4px;background:var(--sf2);border-radius:4px;margin-top:6px;overflow:hidden}
+.mifl{height:100%;border-radius:4px;background:linear-gradient(90deg,var(--sf),var(--sfl))}
+.mixp{text-align:center;flex-shrink:0;font-family:'Plus Jakarta Sans',sans-serif;font-size:14px;font-weight:800;color:var(--sf)}
+.mixp small{display:block;font-size:9px;color:var(--tm);font-weight:500;text-transform:uppercase;letter-spacing:.3px}
+.cur-bar{display:flex;gap:8px;align-items:center}
+.cur{display:flex;align-items:center;gap:4px;padding:4px 10px;border-radius:8px;background:var(--sf2);font-size:12px;font-weight:700;font-family:'Plus Jakarta Sans',sans-serif}
+.cur .ci{font-size:14px}
+.cur .cv{color:var(--tp)}
+.dail{background:var(--cd);border:1px solid var(--bd);border-radius:18px;padding:20px;margin-bottom:20px;text-align:center}
+.dail h4{font-family:'Plus Jakarta Sans',sans-serif;font-size:16px;font-weight:700;margin-bottom:16px}
+.dail-days{display:flex;justify-content:center;gap:6px;margin-bottom:16px}
+.dail-day{width:42px;height:56px;border-radius:10px;background:var(--sf2);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:10px;color:var(--tm);gap:2px;transition:all .2s}
+.dail-day.claimed{background:#ECFDF5;color:var(--gn)}
+.dail-day.today{background:var(--sfbg);border:2px solid var(--sf);color:var(--sf);font-weight:700}
+.dail-day .dn{font-family:'Plus Jakarta Sans',sans-serif;font-size:14px;font-weight:800}
+.dail-btn{padding:12px 32px;border-radius:14px;background:var(--sf);border:none;color:#fff;font-size:14px;font-weight:700;cursor:pointer;transition:all .2s}
+.dail-btn:hover{background:var(--sfd)}
+.dail-btn:disabled{background:var(--tm);cursor:not-allowed}
+.bp-card{background:linear-gradient(135deg,#FFF5EB,#FEE8D0);border:1px solid var(--sfbd);border-radius:20px;padding:20px;margin-bottom:20px;position:relative;overflow:hidden}
+.bp-card::before{content:'';position:absolute;top:-20px;right:-20px;width:100px;height:100px;border-radius:50%;background:rgba(232,145,45,.15)}
+.bp-card h3{font-family:'Plus Jakarta Sans',sans-serif;font-size:18px;font-weight:800;margin-bottom:4px;position:relative}
+.bp-card p{font-size:13px;color:var(--ts);margin-bottom:14px;position:relative}
+.bp-card .bp-prog{position:relative}
+.bp-card .bp-level{display:flex;justify-content:space-between;margin-bottom:8px;font-size:12px;font-weight:600;position:relative}
+.bp-card .bp-level span:first-child{color:var(--sf)}
+.bp-card .bp-level span:last-child{color:var(--tm)}
+.craft-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:20px}
+.craft-item{background:var(--cd);border:1px solid var(--bd);border-radius:14px;padding:14px;text-align:center;cursor:pointer;transition:all .25s}
+.craft-item:hover{border-color:var(--sfbd);transform:translateY(-2px)}
+.craft-item .craft-icon{font-size:36px;margin-bottom:8px}
+.craft-item h4{font-size:12px;font-weight:600;margin-bottom:4px}
+.craft-item .craft-cost{font-size:11px;color:var(--sf);font-weight:700}
+.craft-item .craft-btn{margin-top:8px;padding:6px 16px;border-radius:10px;background:var(--sfbg);border:1px solid var(--sfbd);color:var(--sf);font-size:11px;font-weight:700;cursor:pointer;transition:all .2s}
+.craft-item .craft-btn:hover{background:var(--sf);color:#fff}
+.craft-item .craft-btn:disabled{background:var(--sf2);color:var(--tm);border-color:var(--bd);cursor:not-allowed}
+.craft-item.owned{opacity:.5}
+.craft-item.owned .craft-btn{display:none}
+.craft-item.owned::after{content:'Owned';position:absolute;top:8px;right:8px;padding:2px 8px;border-radius:6px;background:var(--gn);color:#fff;font-size:9px;font-weight:700}
+.notif-list{margin-bottom:20px}
+.notif-item{display:flex;align-items:center;gap:12px;padding:12px;background:var(--cd);border:1px solid var(--bd);border-radius:14px;margin-bottom:8px;cursor:pointer;transition:all .2s}
+.notif-item:hover{border-color:var(--sfbd)}
+.notif-item.unread{border-left:3px solid var(--sf)}
+.notif-icon{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;background:var(--sfbg);flex-shrink:0}
+.notif-text{flex:1}.notif-text h4{font-size:13px;font-weight:600;margin-bottom:2px}.notif-text span{font-size:11px;color:var(--tm)}
+.notif-time{font-size:10px;color:var(--tm);white-space:nowrap}
+@media(min-width:421px){body{display:flex;align-items:center;justify-content:center;background:#E8E9ED}.app{border-radius:36px;overflow:hidden;box-shadow:0 0 0 1px rgba(0,0,0,.06),0 12px 48px rgba(0,0,0,.1);max-height:92vh}.bbr{border-radius:0 0 36px 36px}}
+</style>
+</head>
+<body>
+<div class="app">
+
+<!-- ===== HOME SCREEN ===== -->
+<div class="sc" id="s-home">
+<div class="sb"><span class="tm">9:41</span><div class="si"><svg viewBox="0 0 24 24"><path d="M1 9l2 2c4.97-4.97 13.03-4.97 18 0l2-2C16.93 2.93 7.08 2.93 1 9zm8 8l3 3 3-3c-1.65-1.66-4.34-1.66-6 0zm-4-4l2 2c2.76-2.76 7.24-2.76 10 0l2-2C15.14 9.14 8.87 9.14 5 13z"/></svg><svg viewBox="0 0 24 24"><path d="M15.67 4H14V2h-4v2H8.33C7.6 4 7 4.6 7 5.33v15.33C7 21.4 7.6 22 8.33 22h7.33c.74 0 1.34-.6 1.34-1.33V5.33C17 4.6 16.4 4 15.67 4z"/></svg></div></div>
+<div class="hd"><div class="ht">PGX Arena</div><div class="ha">
+<div class="cur-bar">
+<div class="cur"><span class="ci">◆</span><span class="cv" id="hd-nc">0</span></div>
+<div class="cur"><span class="ci">★</span><span class="cv" id="hd-vs">0</span></div>
+</div>
+<div class="hb" onclick="toast('Notifications')"><svg viewBox="0 0 24 24"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.89 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/></svg><span class="bdg" id="notif-count">3</span></div>
+</div></div>
+<div class="ct"><div class="in">
+<div class="bnr" onclick="toast('Season 7 now live!')"><span class="bnb">New Season</span><div class="bna">⚔️</div><h2>Season 7<br>Dawn of Valor</h2><p>Play ranked to earn exclusive rewards</p></div>
+<div id="daily-section"></div>
+<div class="sh"><h3>Game Modes</h3></div>
+<div class="mds">
+<div class="mc" onclick="openQueue('Ranked Solo')"><div class="mci" style="background:linear-gradient(135deg,rgba(232,145,45,.12),rgba(232,145,45,.04))">🏆</div><span class="lb">Ranked</span><span class="sb2">+50 ◆ base</span></div>
+<div class="mc" onclick="openQueue('Classic Draft')"><div class="mci" style="background:linear-gradient(135deg,rgba(59,130,246,.1),rgba(59,130,246,.03))">⚔️</div><span class="lb">Draft</span><span class="sb2">+35 ◆ base</span></div>
+<div class="mc" onclick="openQueue('Turbo Mode')"><div class="mci" style="background:linear-gradient(135deg,rgba(34,197,94,.1),rgba(34,197,94,.03))">⚡</div><span class="lb">Turbo</span><span class="sb2">+25 ◆ base</span></div>
+</div>
+<div class="sh"><h3>Your Champions</h3><span class="mr" onclick="go('profile',null)">View All</span></div>
+<div class="csl" id="home-champs"></div>
+<div class="sh"><h3>Recent Matches</h3><span class="mr">History</span></div>
+<div id="home-matches"></div>
+</div></div>
+<div class="bbr">
+<div class="bi on" onclick="go('home',this)"><svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg><span>Home</span></div>
+<div class="bi" onclick="go('store',this)"><svg viewBox="0 0 24 24"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/></svg><span>Store</span></div>
+<div class="bi"><div class="pfb" onclick="openQueue('Ranked Solo')"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div></div>
+<div class="bi" onclick="go('social',this)"><svg viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg><span>Social</span></div>
+<div class="bi" onclick="go('profile',this)"><svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg><span>Profile</span></div>
+</div></div>
+
+<!-- ===== STORE SCREEN ===== -->
+<div class="sc h" id="s-store">
+<div class="sb"><span class="tm">9:41</span><div class="si"><svg viewBox="0 0 24 24"><path d="M1 9l2 2c4.97-4.97 13.03-4.97 18 0l2-2C16.93 2.93 7.08 2.93 1 9zm8 8l3 3 3-3c-1.65-1.66-4.34-1.66-6 0zm-4-4l2 2c2.76-2.76 7.24-2.76 10 0l2-2C15.14 9.14 8.87 9.14 5 13z"/></svg><svg viewBox="0 0 24 24"><path d="M15.67 4H14V2h-4v2H8.33C7.6 4 7 4.6 7 5.33v15.33C7 21.4 7.6 22 8.33 22h7.33c.74 0 1.34-.6 1.34-1.33V5.33C17 4.6 16.4 4 15.67 4z"/></svg></div></div>
+<div class="hd"><div class="ht">Store</div><div class="ha">
+<div class="cur-bar">
+<div class="cur"><span class="ci">◆</span><span class="cv" id="st-nc">0</span></div>
+<div class="cur"><span class="ci">★</span><span class="cv" id="st-vs">0</span></div>
+</div>
+</div></div>
+<div class="ct"><div class="in">
+<div class="tabs"><div class="tab on" onclick="tabSw(this)">Featured</div><div class="tab" onclick="tabSw(this)">Skins</div><div class="tab" onclick="tabSw(this)">Champions</div><div class="tab" onclick="tabSw(this)">Bundles</div></div>
+<div id="store-items"></div>
+</div></div>
+<div class="bb">
+<div class="bi" onclick="go('home',this)"><svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg><span>Home</span></div>
+<div class="bi on" onclick="go('store',this)"><svg viewBox="0 0 24 24"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/></svg><span>Store</span></div>
+<div class="bi"><div class="pfb" onclick="openQueue('Ranked Solo')"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div></div>
+<div class="bi" onclick="go('social',this)"><svg viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg><span>Social</span></div>
+<div class="bi" onclick="go('profile',this)"><svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg><span>Profile</span></div>
+</div></div>
+
+<!-- ===== SOCIAL SCREEN ===== -->
+<div class="sc h" id="s-social">
+<div class="sb"><span class="tm">9:41</span><div class="si"><svg viewBox="0 0 24 24"><path d="M1 9l2 2c4.97-4.97 13.03-4.97 18 0l2-2C16.93 2.93 7.08 2.93 1 9zm8 8l3 3 3-3c-1.65-1.66-4.34-1.66-6 0zm-4-4l2 2c2.76-2.76 7.24-2.76 10 0l2-2C15.14 9.14 8.87 9.14 5 13z"/></svg><svg viewBox="0 0 24 24"><path d="M15.67 4H14V2h-4v2H8.33C7.6 4 7 4.6 7 5.33v15.33C7 21.4 7.6 22 8.33 22h7.33c.74 0 1.34-.6 1.34-1.33V5.33C17 4.6 16.4 4 15.67 4z"/></svg></div></div>
+<div class="hd"><div class="ht">Social</div><div class="ha"><div class="hb" onclick="toast('Search players...')"><svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg></div></div></div>
+<div class="ct"><div class="in">
+<div class="sh"><h3>Online Friends</h3><span class="mr">12 Online</span></div>
+<div class="frd"><div class="fav" style="background:linear-gradient(135deg,#FFF5EB,#FDE2C0)">🦊<div class="fdt on"></div></div><div class="fin"><h4>NovaStar</h4><span>In Game · Ranked</span></div><button class="fbt">Spectate</button></div>
+<div class="frd"><div class="fav" style="background:linear-gradient(135deg,#EFF6FF,#DBEAFE)">🐺<div class="fdt on"></div></div><div class="fin"><h4>CyberWolf</h4><span>In Queue · Select</span></div><button class="fbt" onclick="event.stopPropagation();toast('Invite sent!')">Invite</button></div>
+<div class="frd"><div class="fav" style="background:linear-gradient(135deg,#FEF3C7,#FDE68A)">⚡<div class="fdt on"></div></div><div class="fin"><h4>ThunderBolt</h4><span>Online · Lobby</span></div><button class="fbt" onclick="event.stopPropagation();toast('Invite sent!')">Invite</button></div>
+<div class="frd"><div class="fav" style="background:linear-gradient(135deg,#F5F3FF,#EDE9FE)">🎯<div class="fdt aw"></div></div><div class="fin"><h4>PixelNinja</h4><span>Idle · 15m ago</span></div><button class="fbt" onclick="event.stopPropagation();toast('Invite sent!')">Invite</button></div>
+<div class="frd"><div class="fav" style="background:linear-gradient(135deg,#ECFDF5,#D1FAE5)">🗡️<div class="fdt on"></div></div><div class="fin"><h4>StormBlade</h4><span>Online · Select</span></div><button class="fbt" onclick="event.stopPropagation();toast('Invite sent!')">Invite</button></div>
+<div class="sh" style="margin-top:24px"><h3>Leaderboard</h3><span class="mr">Global</span></div>
+<div class="lbi top"><div class="lbr">1</div><div class="lba" style="background:linear-gradient(135deg,#FEF3C7,#FDE68A)">👑</div><div class="lbn"><h4>DragonSlayer99</h4><span>Challenger</span></div><div class="lblp">2,847 ◆</div></div>
+<div class="lbi top"><div class="lbr">2</div><div class="lba" style="background:linear-gradient(135deg,#F3F4F6,#E5E7EB)">🥈</div><div class="lbn"><h4>PhantomAce</h4><span>Challenger</span></div><div class="lblp">2,631 ◆</div></div>
+<div class="lbi top"><div class="lbr">3</div><div class="lba" style="background:linear-gradient(135deg,#FFF5EB,#FEE8D0)">🥉</div><div class="lbn"><h4>NeonViper</h4><span>Challenger</span></div><div class="lblp">2,498 ◆</div></div>
+<div class="lbi"><div class="lbr">4</div><div class="lba" style="background:linear-gradient(135deg,#FEF2F2,#FECACA)">🔥</div><div class="lbn"><h4>BlazeCaster</h4><span>Grandmaster</span></div><div class="lblp">2,105 ◆</div></div>
+<div class="lbi"><div class="lbr">5</div><div class="lba" style="background:linear-gradient(135deg,#EFF6FF,#DBEAFE)">❄️</div><div class="lbn"><h4>FrostQueen</h4><span>Grandmaster</span></div><div class="lblp">1,987 ◆</div></div>
+</div></div>
+<div class="bb">
+<div class="bi" onclick="go('home',this)"><svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg><span>Home</span></div>
+<div class="bi" onclick="go('store',this)"><svg viewBox="0 0 24 24"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/></svg><span>Store</span></div>
+<div class="bi"><div class="pfb" onclick="openQueue('Ranked Solo')"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div></div>
+<div class="bi on" onclick="go('social',this)"><svg viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg><span>Social</span></div>
+<div class="bi" onclick="go('profile',this)"><svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg><span>Profile</span></div>
+</div></div>
+
+<!-- ===== PROFILE SCREEN ===== -->
+<div class="sc h" id="s-profile">
+<div class="sb"><span class="tm">9:41</span><div class="si"><svg viewBox="0 0 24 24"><path d="M1 9l2 2c4.97-4.97 13.03-4.97 18 0l2-2C16.93 2.93 7.08 2.93 1 9zm8 8l3 3 3-3c-1.65-1.66-4.34-1.66-6 0zm-4-4l2 2c2.76-2.76 7.24-2.76 10 0l2-2C15.14 9.14 8.87 9.14 5 13z"/></svg><svg viewBox="0 0 24 24"><path d="M15.67 4H14V2h-4v2H8.33C7.6 4 7 4.6 7 5.33v15.33C7 21.4 7.6 22 8.33 22h7.33c.74 0 1.34-.6 1.34-1.33V5.33C17 4.6 16.4 4 15.67 4z"/></svg></div></div>
+<div class="hd"><div class="ht">Profile</div><div class="ha"><div class="hb" onclick="toast('Settings opened')"><svg viewBox="0 0 24 24"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.07.62-.07.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg></div></div></div>
+<div class="ct"><div class="in">
+<div id="profile-top"></div>
+<div class="tabs"><div class="tab on" onclick="tabSw(this);showProfTab('missions')">Missions</div><div class="tab" onclick="tabSw(this);showProfTab('inventory')">Inventory</div><div class="tab" onclick="tabSw(this);showProfTab('craft')">Crafting</div><div class="tab" onclick="tabSw(this);showProfTab('settings')">Settings</div></div>
+<div id="profile-content"></div>
+</div></div>
+<div class="bb">
+<div class="bi" onclick="go('home',this)"><svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg><span>Home</span></div>
+<div class="bi" onclick="go('store',this)"><svg viewBox="0 0 24 24"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/></svg><span>Store</span></div>
+<div class="bi"><div class="pfb" onclick="openQueue('Ranked Solo')"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div></div>
+<div class="bi" onclick="go('social',this)"><svg viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg><span>Social</span></div>
+<div class="bi on" onclick="go('profile',this)"><svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg><span>Profile</span></div>
+</div></div>
+
+<!-- ===== QUEUE MODAL ===== -->
+<div class="modal" id="qmodal"><div class="msh"><div class="mph"></div><div class="mti2">Finding Match</div>
+<div class="qtm"><span class="nmb" id="qtimer">00:00</span><span class="lbl2" id="qtype">Ranked Solo</span>
+<div class="qdt"><div class="qd2"></div><div class="qd2"></div><div class="qd2"></div><div class="qd2"></div><div class="qd2"></div></div>
+<div class="qes">Estimated wait: ~1:30</div></div>
+<button class="cq" onclick="closeQ()">Cancel</button></div></div>
+<div class="tst" id="tst"></div>
+</div>
+
+<script>
+// ========== GAME DATA ==========
+var G = {
+  version: '1.1.0',
+  player: {name:'ShadowStrike',tag:'#PGX0042',level:47,xp:7200,xpMax:10000,rank:'Diamond',rankDiv:2,lp:76,nc:3450,vs:120,rd:890,totalGames:1247,wins:723,kills:8942,deaths:3120,assists:4560,streak:12,dailyDay:3,dailyClaimed:false},
+  champions:[
+    {id:1,name:'Phoenix Lord',role:'Assassin',cost:2000,emoji:'🔥',bg:'#FFF5EB,#FEE8D0',owned:true,wins:87,losses:53},
+    {id:2,name:'Frost Guardian',role:'Tank',cost:2000,emoji:'❄️',bg:'#EFF6FF,#DBEAFE',owned:true,wins:72,losses:52},
+    {id:3,name:'Storm Weaver',role:'Mage',cost:2000,emoji:'🌊',bg:'#ECFDF5,#D1FAE5',owned:true,wins:65,losses:53},
+    {id:4,name:'Shadow Blade',role:'Fighter',cost:2000,emoji:'🗡️',bg:'#F5F3FF,#EDE9FE',owned:true,wins:81,losses:52},
+    {id:5,name:'Light Archer',role:'Marksman',cost:2000,emoji:'🏹',bg:'#FFFBEB,#FEF3C7',owned:true,wins:58,losses:52},
+    {id:6,name:'Void Walker',role:'Assassin',cost:2000,emoji:'👤',bg:'#F5F3FF,#EDE9FE',owned:false,wins:0,losses:0},
+    {id:7,name:'Dragon Knight',role:'Tank',cost:2500,emoji:'🐉',bg:'#ECFDF5,#D1FAE5',owned:false,wins:0,losses:0},
+    {id:8,name:'Neon Saber',role:'Fighter',cost:2500,emoji:'⚔️',bg:'#FFF5EB,#FDE2C0',owned:false,wins:0,losses:0},
+    {id:9,name:'Crystal Sage',role:'Mage',cost:2000,emoji:'🔮',bg:'#F5F3FF,#EDE9FE',owned:false,wins:0,losses:0},
+    {id:10,name:'Thunder Hawk',role:'Marksman',cost:2000,emoji:'🦅',bg:'#FFFBEB,#FEF3C7',owned:false,wins:0,losses:0}
+  ],
+  shop:[
+    {id:1,name:'Neon Saber Skin',emoji:'⚔️',price:1350,cur:'nc',discount:30,bg:'#FFF5EB,#FDE2C0',type:'skin'},
+    {id:2,name:'Crystal Wings',emoji:'🦅',price:2450,cur:'nc',discount:0,bg:'#EFF6FF,#DBEAFE',type:'skin'},
+    {id:3,name:'Void Armor Set',emoji:'👤',price:1800,cur:'nc',discount:0,bg:'#F5F3FF,#EDE9FE',type:'skin'},
+    {id:4,name:'Solar Flare',emoji:'☀️',price:750,cur:'nc',discount:50,bg:'#FFFBEB,#FEF3C7',type:'skin'},
+    {id:5,name:'Dragon Scale',emoji:'🐉',price:500,cur:'nc',discount:0,bg:'#ECFDF5,#D1FAE5',type:'skin'},
+    {id:6,name:'Thunder Strike',emoji:'⚡',price:350,cur:'nc',discount:0,bg:'#FEF3C7,#FDE68A',type:'skin'},
+    {id:7,name:'Phoenix Lord',emoji:'🔥',price:2000,cur:'nc',discount:0,bg:'#FFF5EB,#FEE8D0',type:'champ'},
+    {id:8,name:'Void Walker',emoji:'👤',price:2000,cur:'nc',discount:0,bg:'#F5F3FF,#EDE9FE',type:'champ'},
+    {id:9,name:'Legendary Bundle',emoji:'💎',price:890,cur:'vs',discount:20,bg:'#FFF5EB,#FDE2C0',type:'bundle'},
+    {id:10,name:'Starter Pack',emoji:'📦',price:290,cur:'vs',discount:0,bg:'#ECFDF5,#D1FAE5',type:'bundle'}
+  ],
+  missions:[
+    {id:1,name:'Win 5 Ranked Games',progress:3,total:5,reward:250,emoji:'⚔️'},
+    {id:2,name:'Get 50 Eliminations',progress:38,total:50,reward:150,emoji:'🎯'},
+    {id:3,name:'Play 10 Games Any Mode',progress:7,total:10,reward:200,emoji:'🏆'},
+    {id:4,name:'Deal 10,000 Damage',progress:7200,total:10000,reward:180,emoji:'💥'},
+    {id:5,name:'Get 20 Assists',progress:14,total:20,reward:120,emoji:'🤝'}
+  ],
+  inventory:[
+    {id:1,name:'Neon Saber',emoji:'⚔️',rarity:'ep'},
+    {id:2,name:'Dragon Wings',emoji:'🐉',rarity:'lg'},
+    {id:3,name:'Thunder Effect',emoji:'⚡',rarity:'ra'},
+    {id:4,name:'Basic Shield',emoji:'🛡️',rarity:'cm'},
+    {id:5,name:'Frost Aura',emoji:'❄️',rarity:'ra'},
+    {id:6,name:'Void Cloak',emoji:'👤',rarity:'ep'},
+    {id:7,name:'Victory Dance',emoji:'💃',rarity:'cm'},
+    {id:8,name:'Solar Flare',emoji:'☀️',rarity:'lg'},
+    {id:9,name:'Crystal Staff',emoji:'🔮',rarity:'ra'}
+  ],
+  craftItems:[
+    {id:1,name:'Fire Wings',emoji:'🔥',cost:500,cur:'rd',rarity:'ep'},
+    {id:2,name:'Ice Crown',emoji:'👑',cost:300,cur:'rd',rarity:'ra'},
+    {id:3,name:'Storm Blade',emoji:'⚡',cost:800,cur:'rd',rarity:'lg'},
+    {id:4,name:'Shadow Mask',emoji:'🎭',cost:200,cur:'rd',rarity:'ra'},
+    {id:5,name:'Crystal Pet',emoji:'💎',cost:150,cur:'rd',rarity:'cm'},
+    {id:6,name:'Neon Trail',emoji:'🌈',cost:600,cur:'rd',rarity:'ep'}
+  ],
+  matches:[],
+  ranks:['Iron','Bronze','Silver','Gold','Platinum','Emerald','Diamond','Master','Grandmaster','Challenger'],
+  dailyRewards:[100,150,200,300,500,750,1000]
+};
+
+// ========== CURRENCY LOGIC ==========
+function addNC(a){G.player.nc+=a;save();updateUI()}
+function addVS(a){G.player.vs+=a;save();updateUI()}
+function addRD(a){G.player.rd+=a;save();updateUI()}
+function spendNC(a){if(G.player.nc>=a){G.player.nc-=a;save();updateUI();return true}toast('Not enough NovaCred!');return false}
+function spendVS(a){if(G.player.vs>=a){G.player.vs-=a;save();updateUI();return true}toast('Not enough VoidStar!');return false}
+function spendRD(a){if(G.player.rd>=a){G.player.rd-=a;save();updateUI();return true}toast('Not enough RiftDust!');return false}
+
+// ========== MATCH SIMULATION ==========
+function simulateMatch(mode){
+  var baseRewards={'Ranked Solo':50,'Classic Draft':35,'Turbo Mode':25};
+  var base=baseRewards[mode]||25;
+  var won=Math.random()>0.45;
+  var k=Math.floor(Math.random()*15)+2;
+  var d=Math.floor(Math.random()*10)+1;
+  var a=Math.floor(Math.random()*12)+1;
+  var cs=Math.floor(Math.random()*200)+80;
+  var ncReward=won?base+Math.floor(Math.random()*30):Math.floor(base*0.3);
+  var xpReward=won?150+Math.floor(Math.random()*100):50+Math.floor(Math.random()*30);
+  var lpChange=won?Math.floor(Math.random()*15)+10:-(Math.floor(Math.random()*10)+5);
+  if(mode==='Ranked Solo'){G.player.lp+=lpChange;if(G.player.lp>=100){G.player.lp-=100;G.player.rankDiv=Math.max(1,G.player.rankDiv-1);if(G.player.rankDiv<1){var ri=G.ranks.indexOf(G.player.rank);if(ri<G.ranks.length-1){G.player.rank=G.ranks[ri+1];G.player.rankDiv=4}}}if(G.player.lp<0){G.player.lp=100+G.player.lp;G.player.rankDiv++;if(G.player.rankDiv>4){var ri2=G.ranks.indexOf(G.player.rank);if(ri2>0){G.player.rank=G.ranks[ri2-1];G.player.rankDiv=1}}}}
+  addNC(ncReward);G.player.xp+=xpReward;G.player.totalGames++;if(won){G.player.wins++;G.player.kills+=k;G.player.streak++;if(G.player.xp>=G.player.xpMax){G.player.xp-=G.player.xpMax;G.player.level++;addNC(100);toast('Level Up! Level '+G.player.level+' - +100 ◆ bonus!')}}else{G.player.kills+=k;G.player.streak=0}
+  G.player.deaths+=d;G.player.assists+=a;
+  G.missions.forEach(function(m){
+    if(m.name.indexOf('Win')!==-1&&won)m.progress=Math.min(m.progress+1,m.total);
+    if(m.name.indexOf('Eliminations')!==-1)m.progress=Math.min(m.progress+k,m.total);
+    if(m.name.indexOf('Play')!==-1)m.progress=Math.min(m.progress+1,m.total);
+    if(m.name.indexOf('Damage')!==-1)m.progress=Math.min(m.progress+k*120,m.total);
+    if(m.name.indexOf('Assists')!==-1)m.progress=Math.min(m.progress+a,m.total);
+  });
+  var match={mode:mode,won:won,k:k,d:d,a:a,cs:cs,nc:ncReward,xp:xpReward,lp:lpChange,time:getTimeStr()};
+  G.matches.unshift(match);if(G.matches.length>20)G.matches.pop();
+  save();return match;
+}
+
+// ========== DAILY LOGIN ==========
+function claimDaily(){
+  if(G.player.dailyClaimed)return;
+  var reward=G.dailyRewards[G.player.dailyDay]||100;
+  addNC(reward);
+  G.player.dailyClaimed=true;
+  G.player.dailyDay=(G.player.dailyDay%7)+1;
+  save();toast('Daily Reward: +'+reward+' ◆');
+  renderHome();
+}
+
+// ========== SHOP LOGIC ==========
+function buyItem(item){
+  if(item.type==='champ'){
+    var champ=G.champions.find(function(c){return c.name===item.name});
+    if(champ&&champ.owned){toast('Already owned!');return}
+    if(spendNC(item.price)){if(champ)champ.owned=true;toast(item.name+' unlocked! +30 ◆ bonus');addNC(30)}
+  }else if(item.type==='skin'||item.type==='bundle'){
+    var actualPrice=item.cur==='vs'?item.price:Math.floor(item.price*(1-item.discount/100));
+    if(item.cur==='vs'){if(spendVS(actualPrice)){toast(item.name+' purchased!')}}else{if(spendNC(actualPrice)){toast(item.name+' purchased!')}}
+  }
+}
+
+// ========== CRAFT LOGIC ==========
+function craftItem(item){
+  if(G.inventory.find(function(i){return i.name===item.name})){toast('Already crafted!');return}
+  if(spendRD(item.cost)){G.inventory.push({id:Date.now(),name:item.name,emoji:item.emoji,rarity:item.rarity});save();toast(item.name+' crafted!')}
+}
+
+// ========== RENDER FUNCTIONS ==========
+function renderHome(){
+  document.getElementById('daily-section').innerHTML='';
+  if(!G.player.dailyClaimed){
+    var daysHtml='';for(var i=0;i<7;i++){var cls=i<G.player.dailyDay?'claimed':i===G.player.dailyDay?'today':'';daysHtml+='<div class="dail-day '+cls+'"><span class="dn">'+G.dailyRewards[i]+'</span><span>D'+(i+1)+'</span></div>'}
+    document.getElementById('daily-section').innerHTML='<div class="dail"><h4>Daily Login Reward</h4><div class="dail-days">'+daysHtml+'</div><button class="dail-btn" onclick="claimDaily()">Claim ◆ '+G.dailyRewards[G.player.dailyDay]+'</button></div>';
+  }
+  var champHtml='';G.champions.filter(function(c){return c.owned}).forEach(function(c){var wr=c.wins+c.losses>0?Math.round(c.wins/(c.wins+c.losses)*100):0;champHtml+='<div class="ccr" onclick="toast(\''+c.name+' selected\'')"><div class="cim" style="background:linear-gradient(135deg,'+c.bg+')">'+c.emoji+'</div><div class="cbo"><h4>'+c.name+'</h4><span class="rl">'+c.role+'</span><div class="wr">'+wr+'% WR</div></div></div>'});
+  document.getElementById('home-champs').innerHTML=champHtml;
+  var matchHtml='';G.matches.slice(0,5).forEach(function(m){matchHtml+='<div class="mtc"><div class="mtt"><div class="mtl"><div class="mti" style="background:'+(m.won?'#ECFDF5':'var(--sfbg)')+'">'+m.mode.charAt(0)+'</div><div class="mtm"><h4>'+m.mode+'</h4><span>'+m.time+'</span></div></div><span class="rb '+(m.won?'w':'l')+'">'+(m.won?'Victory':'Defeat')+'</span></div><div class="mss"><div class="ms2"><div class="v" style="color:'+(m.won?'var(--gn)':'var(--rd)')+'">'+m.k+'/'+m.d+'/'+m.a+'</div><div class="l2">KDA</div></div><div class="ms2"><div class="v">'+m.cs+'</div><div class="l2">CS</div></div><div class="ms2"><div class="v" style="color:var(--sf)">'+(m.nc>0?'+':'')+m.nc+' ◆</div><div class="l2">Reward</div></div></div></div>'});
+  document.getElementById('home-matches').innerHTML=matchHtml;
+}
+
+function renderStore(){
+  var html='';G.shop.forEach(function(item){var priceStr=item.cur==='vs'?(item.price+' ★'):(item.price+' ◆');html+='<div class="spc" onclick="buyItem(G.shop['+(G.shop.indexOf(item))+'])"><div class="spi" style="background:linear-gradient(135deg,'+item.bg+')">'+(item.discount?'<span class="spt">-'+item.discount+'%</span>':'')+item.emoji+'</div><div class="spb"><h4>'+item.name+'</h4><div class="spp"><span class="sy">'+(item.cur==='vs'?'★':'◆')+'</span><span class="am">'+item.price.toLocaleString()+'</span></div></div></div>'});
+  document.getElementById('store-items').innerHTML='<div class="sh"><h3>Featured Items</h3><span class="mr">See All</span></div><div class="spg">'+html+'</div>';
+}
+
+function renderProfile(){
+  var p=G.player;var wr=Math.round(p.wins/p.totalGames*100);var kda=((p.kills+p.assists)/p.deaths).toFixed(1);
+  document.getElementById('profile-top').innerHTML='<div class="pft"><div class="pav">🎮</div><div class="pnm">'+p.name+'</div><div class="ptg">'+p.tag+'</div><div class="pss"><div><div class="vl">'+p.totalGames.toLocaleString()+'</div><div class="lb3">Games</div></div><div><div class="vl">'+wr+'%</div><div class="lb3">Win Rate</div></div><div><div class="vl">'+kda+'</div><div class="lb3">KDA</div></div></div></div><div class="rkc"><div class="rkb">💎</div><div class="rkn">'+p.rank+' '+p.rankDiv+'</div><div class="rks">Top '+((11-G.ranks.indexOf(p.rank))*4)+'%</div><div class="pbr"><div class="pfl" style="width:'+p.lp+'%"></div></div><div class="lpt"><strong>'+p.lp+'</strong> / 100 LP</div></div><div class="sgd"><div class="stb"><span class="ic">⚔️</span><span class="nm">'+p.kills.toLocaleString()+'</span><span class="lb2">Total Kills</span></div><div class="stb"><span class="ic">🎯</span><span class="nm">'+wr+'%</span><span class="lb2">Accuracy</span></div><div class="stb"><span class="ic">🏆</span><span class="nm">'+p.wins.toLocaleString()+'</span><span class="lb2">Victories</span></div><div class="stb"><span class="ic">🔥</span><span class="nm">'+p.streak+'</span><span class="lb2">Win Streak</span></div></div>';
+  showProfTab('missions');
+}
+
+function showProfTab(tab){
+  var el=document.getElementById('profile-content');
+  if(tab==='missions'){
+    var html='<div class="sh"><h3>Weekly Missions</h3><span class="mr">'+G.missions.filter(function(m){return m.progress>=m.total}).length+'/'+G.missions.length+' Complete</span></div>';
+    G.missions.forEach(function(m){var pct=Math.round(m.progress/m.total*100);var done=m.progress>=m.total;html+='<div class="mis"><div class="mii">'+m.emoji+'</div><div class="mib"><h4>'+m.name+'</h4><span>'+m.progress+'/'+m.total+(done?' ✓':'')+'</span><div class="mibr"><div class="mifl" style="width:'+pct+'%"></div></div></div><div class="mixp">'+(done?'+':'')+m.reward+'<small>◆</small></div></div>'});
+    el.innerHTML=html;
+  }else if(tab==='inventory'){
+    var html='<div class="sh"><h3>Inventory</h3><span class="mr">'+G.inventory.length+' Items</span></div><div class="isg">';
+    G.inventory.forEach(function(item){html+='<div class="isl" onclick="toast(\''+item.name+'\')">'+item.emoji+'<div class="isb '+item.rarity+'"></div></div>'});
+    el.innerHTML=html+'</div>';
+  }else if(tab==='craft'){
+    var html='<div class="sh"><h3>Crafting</h3><span class="mr">◆ '+G.player.rd+' RiftDust</span></div><div class="craft-grid">';
+    G.craftItems.forEach(function(item){var owned=G.inventory.find(function(i){return i.name===item.name});html+='<div class="craft-item'+(owned?' owned':'')+'" style="position:relative"><div class="craft-icon">'+item.emoji+'</div><h4>'+item.name+'</h4><div class="craft-cost">'+item.cost+' ♦ RiftDust</div><button class="craft-btn" onclick="craftItem(G.craftItems['+G.craftItems.indexOf(item)+'])"'+(G.player.rd<item.cost||owned?' disabled':'')+'>Craft</button></div>'});
+    el.innerHTML=html+'</div>';
+  }else if(tab==='settings'){
+    el.innerHTML='<div class="seti" onclick="toast(\'Audio settings\')"><div class="setc">🔊</div><div class="setx"><h4>Audio</h4><span>Sound, Music, Voice Chat</span></div><svg class="seta" viewBox="0 0 24 24"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg></div><div class="seti" onclick="toast(\'Video settings\')"><div class="setc">🖥️</div><div class="setx"><h4>Video</h4><span>Graphics, Frame Rate</span></div><svg class="seta" viewBox="0 0 24 24"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg></div><div class="seti" onclick="toast(\'Controls settings\')"><div class="setc">🎮</div><div class="setx"><h4>Controls</h4><span>Layout, Sensitivity</span></div><svg class="seta" viewBox="0 0 24 24"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg></div><div class="seti" onclick="toast(\'Account settings\')"><div class="setc">👤</div><div class="setx"><h4>Account</h4><span>Profile, Privacy</span></div><svg class="seta" viewBox="0 0 24 24"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg></div><div class="seti" onclick="if(confirm(\'Reset all progress?\')){localStorage.clear();location.reload()}"><div class="setc">🗑️</div><div class="setx"><h4>Reset Progress</h4><span>Start fresh</span></div><svg class="seta" viewBox="0 0 24 24"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg></div><div style="text-align:center;margin-top:20px;font-size:11px;color:var(--tm)">PGX Arena v'+G.version+'</div>';
+  }
+}
+
+function updateUI(){
+  var e=function(id,v){var el=document.getElementById(id);if(el)el.textContent=typeof v==='number'?v.toLocaleString():v};
+  e('hd-nc',G.player.nc);e('hd-vs',G.player.vs);e('st-nc',G.player.nc);e('st-vs',G.player.vs);
+}
+
+// ========== NAVIGATION ==========
+function go(t,el){
+  document.querySelectorAll('.sc').forEach(function(s){s.classList.add('h')});
+  var e=document.getElementById('s-'+t);if(e)e.classList.remove('h');
+  if(t==='home')renderHome();else if(t==='store')renderStore();else if(t==='profile')renderProfile();
+}
+function tabSw(el){el.parentElement.querySelectorAll('.tab').forEach(function(t){t.classList.remove('on')});el.classList.add('on')}
+
+// ========== QUEUE ==========
+var qi=null,qs=0;
+function openQueue(t){document.getElementById('qtype').textContent=t;document.getElementById('qmodal').classList.add('show');qs=0;uqT();qi=setInterval(function(){qs++;uqT()},1000)}
+function closeQ(){clearInterval(qi);document.getElementById('qmodal').classList.remove('show');var mode=document.getElementById('qtype').textContent;var m=simulateMatch(mode);toast((m.won?'Victory':'Defeat')+' - '+m.k+'/'+m.d+'/'+m.a+' KDA - '+m.nc+' ◆ earned!')}
+function uqT(){var m=Math.floor(qs/60).toString().padStart(2,'0'),s=(qs%60).toString().padStart(2,'0');document.getElementById('qtimer').textContent=m+':'+s}
+
+// ========== TOAST ==========
+var nt;function toast(m){var e=document.getElementById('tst');e.textContent=m;e.classList.add('show');clearTimeout(nt);nt=setTimeout(function(){e.classList.remove('show')},2500)}
+
+// ========== UTILS ==========
+function getTimeStr(){var mins=Math.floor(Math.random()*20)+5;return mins+' min ago'}
+function save(){try{localStorage.setItem('pgx_save',JSON.stringify(G))}catch(e){}}
+function load(){try{var d=localStorage.getItem('pgx_save');if(d){var p=JSON.parse(d);Object.keys(G).forEach(function(k){if(p[k]!==undefined)G[k]=p[k]})}}catch(e){}}
+
+// ========== INIT ==========
+document.getElementById('qmodal').addEventListener('click',function(e){if(e.target===e.currentTarget)closeQ()});
+load();updateUI();renderHome();
+</script>
+</body></html>
