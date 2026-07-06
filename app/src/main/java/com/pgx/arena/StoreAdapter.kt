@@ -23,7 +23,6 @@ class StoreAdapter(
         val item = items[position]
         val view = convertView ?: LayoutInflater.from(context).inflate(R.layout.item_shop, parent, false)
 
-        view.findViewById<TextView>(R.id.itemEmoji).text = item.emoji
         view.findViewById<TextView>(R.id.itemName).text = item.name
         val priceText = "${item.price} ${if (item.currency == "vs") "★" else "◆"}"
         view.findViewById<TextView>(R.id.itemPrice).text = priceText

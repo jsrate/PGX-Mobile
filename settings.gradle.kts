@@ -14,4 +14,4 @@ dependencyResolutionManagement {
 }
 
 rootProject.name = "PGX Arena"
-include ':app'
+include(":app")

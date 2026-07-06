@@ -86,6 +86,25 @@ data class Friend(
     val online: Boolean
 )
 
+data class NewsItem(
+    val id: Int,
+    val title: String,
+    val description: String,
+    val tag: String,
+    val time: String,
+    val author: String,
+    val emoji: String
+)
+
+fun defaultNews(): List<NewsItem> = listOf(
+    NewsItem(1, "Season 5 Ranked Now Live!", "The new competitive season has begun. Climb the ranks and earn exclusive rewards. Top players will receive the legendary Phoenix Armor set.", "UPDATE", "2h ago", "PGX Arena", "🏆"),
+    NewsItem(2, "New Champion: Void Walker Available", "The highly anticipated Void Walker champion is now available in the store. Master the art of shadow manipulation and dominate the arena.", "NEW", "5h ago", "PGX Arena", "⚔️"),
+    NewsItem(3, "Weekend Tournament: ₹10,000 Prize Pool", "Join this weekend's special tournament with a massive prize pool. Registration opens Friday. Limited slots available!", "EVENT", "1d ago", "PGX Arena", "🎮"),
+    NewsItem(4, "Patch Notes v2.3.1", "Balance changes to Phoenix Lord and Frost Guardian. Bug fixes for match matchmaking. Performance improvements across all devices.", "PATCH", "2d ago", "PGX Arena", "📋"),
+    NewsItem(5, "Community Cup Results", "Congratulations to NovaStar team for winning the Community Cup! They dominated with 15 kills in the final match.", "RESULTS", "3d ago", "PGX Arena", "🥇"),
+    NewsItem(6, "Maintenance Notice: Server Update", "Scheduled maintenance on July 8th from 2:00 AM to 6:00 AM IST. All ranked matches will be paused during this time.", "NOTICE", "4d ago", "PGX Arena", "🔧")
+)
+
 fun defaultChampions(): List<Champion> = listOf(
     Champion(1, "Phoenix Lord", "Assassin", 2000, "\uD83D\uDD25", true, 87, 53),
     Champion(2, "Frost Guardian", "Tank", 2000, "❄\uFE0F", true, 72, 52),
